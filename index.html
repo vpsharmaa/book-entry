@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessible Book Entry</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <h1>Book Entry</h1>
+    <p>Manage your book catalogue.</p>
+  </header>
+
+  <nav aria-label="Main menu">
+    <ul class="menu">
+      <li><button type="button" data-view="add" aria-current="page">Add Book</button></li>
+      <li><button type="button" data-view="view">View All Books</button></li>
+      <li><button type="button" data-view="search">Search Book</button></li>
+      <li><button type="button" data-view="edit">Edit Book</button></li>
+    </ul>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+
+    <section id="add-panel" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add New Book</h2>
+      <form id="add-form">
+        <div class="field">
+          <label for="book-name">Book Name <span aria-hidden="true">(required)</span></label>
+          <input id="book-name" name="bookName" type="text" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="author">Author <span aria-hidden="true">(required)</span></label>
+          <input id="author" name="author" type="text" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="publisher">Publisher (optional)</label>
+          <input id="publisher" name="publisher" type="text" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="edition-year">Edition Year (optional)</label>
+          <input id="edition-year" name="editionYear" type="text" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="isbn">ISBN (optional)</label>
+          <input id="isbn" name="isbn" type="text" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="ddc-category">Category (DDC Number, optional)</label>
+          <input id="ddc-category" name="ddcCategory" type="text" autocomplete="off"
+                 aria-describedby="ddc-help">
+          <p id="ddc-help" class="help">Enter the Dewey Decimal Classification number appropriate to this work. For example, use the number assigned by your cataloguing reference; this field accepts numbers and decimal subdivisions.</p>
+        </div>
+        <button type="submit">Save Book</button>
+      </form>
+    </section>
+
+    <section id="view-panel" aria-labelledby="view-heading" hidden>
+      <h2 id="view-heading">All Books</h2>
+      <div id="all-books"></div>
+    </section>
+
+    <section id="search-panel" aria-labelledby="search-heading" hidden>
+      <h2 id="search-heading">Search Books</h2>
+      <form id="search-form">
+        <div class="field">
+          <label for="search-term">Enter Book Name, Author or DDC Number</label>
+          <input id="search-term" type="search" name="term">
+        </div>
+        <button type="submit">Search</button>
+        <button type="button" id="clear-search" class="secondary">Clear Search</button>
+      </form>
+      <div id="search-results" aria-live="polite" aria-atomic="true"></div>
+    </section>
+
+    <section id="edit-panel" aria-labelledby="edit-heading" hidden>
+      <h2 id="edit-heading">Edit Book</h2>
+      <form id="find-edit-form">
+        <div class="field">
+          <label for="edit-serial">Serial Number</label>
+          <input id="edit-serial" type="number" min="1" step="1" required>
+        </div>
+        <button type="submit">Find Book</button>
+      </form>
+      <form id="edit-form" hidden>
+        <p id="edit-instructions">Change the details you want to update. Leave a field unchanged to keep its current value.</p>
+        <div class="field">
+          <label for="edit-name">Book Name</label>
+          <input id="edit-name" type="text" required>
+        </div>
+        <div class="field">
+          <label for="edit-author">Author</label>
+          <input id="edit-author" type="text" required>
+        </div>
+        <div class="field">
+          <label for="edit-publisher">Publisher</label>
+          <input id="edit-publisher" type="text">
+        </div>
+        <div class="field">
+          <label for="edit-year">Edition Year</label>
+          <input id="edit-year" type="text" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="edit-isbn">ISBN</label>
+          <input id="edit-isbn" type="text">
+        </div>
+        <div class="field">
+          <label for="edit-ddc-category">Category (DDC Number)</label>
+          <input id="edit-ddc-category" type="text" autocomplete="off">
+        </div>
+        <button type="submit">Save Changes</button>
+        <button type="button" id="cancel-edit" class="secondary">Cancel</button>
+      </form>
+    </section>
+
+    <section class="data-tools" aria-labelledby="data-heading">
+      <h2 id="data-heading">Data Backup</h2>
+      <p>Books are saved in this browser on this device. Export a CSV backup regularly.</p>
+      <button type="button" id="export-csv">Export Books to CSV</button>
+      <div class="field">
+        <label for="import-csv">Import Books from CSV</label>
+        <input id="import-csv" type="file" accept=".csv,text/csv">
+      </div>
+      <p class="help">Import adds the records in the selected CSV to your existing catalogue. Expected columns: S.No, Book Name, Author, Publisher, Edition Year, ISBN, Category (DDC Number). Older CSV files without the DDC column can still be imported.</p>
+    </section>
+  </main>
+  <footer><p>Accessible Book Entry</p></footer>
+</body>
+</html>
